@@ -1,0 +1,48 @@
+/** English (en-US) shared dict */
+export default {
+  common: {
+    confirm: 'Confirm', cancel: 'Cancel', save: 'Save', revert: 'Revert', edit: 'Edit', delete: 'Delete',
+    enable: 'Enable', disable: 'Disable', refresh: 'Refresh', search: 'Search', add: 'Add',
+    yes: 'Yes', no: 'No', loading: 'Loading...', empty: 'No data', copy: 'Copy', copied: 'Copied',
+  },
+  status: { up: 'UP', degraded: 'DEGRADED', down: 'DOWN', disabled: 'DISABLED', deleted: 'SOFT-DELETED' },
+  nav: {
+    overview: 'OVERVIEW', tenants: 'TENANTS', datasources: 'DATASOURCES', templates: 'TEMPLATES',
+    actionConfigs: 'ACTION GRANTS', dict: 'DICTIONARY', tasks: 'TASKS', danger: 'DANGER ZONE',
+  },
+  topbar: {
+    theme: 'Toggle theme', density: 'Toggle density', lang: 'Change language',
+    trace: 'Click to copy traceId', connected: 'connected',
+  },
+  errors: {
+    network: 'Network error',
+    unauthorized: 'Unauthorized (401), check X-API-Key',
+    forbidden: 'Forbidden (403)',
+    notFound: 'Not found (404)',
+    conflict: 'Conflict (409)',
+    rateLimited: 'Rate limited (429)',
+    serverError: 'Server error (500)',
+    timeout: 'Request timeout',
+    purgeKeyMissing: 'X-Purge-Api-Key required for physical deletion',
+    inconsistentTemplate: 'Template family consistency check failed',
+    customSqlUnknownParam: 'custom_sql references a placeholder not declared in template paramSchema',
+    actionNotAuthorized: 'Tenant is not authorized for this action',
+    tenantNotFound: 'Tenant not found',
+    datasourceNotFound: 'Datasource not found',
+  },
+  purge: {
+    warn: '! ! !   IRREVERSIBLE   ! ! !',
+    cascade: 'CASCADE DELETE',
+    typeIdLabel: 'Type the full ID to confirm:',
+    expected: 'expected:',
+    mismatch: 'mismatch at char {n}',
+    match: '✓ match',
+    keyLabel: 'X-Purge-Api-Key',
+    keyHint: '(independent from session)',
+    btnCountdown: 'Confirm Purge ·',
+    btnConfirm: 'Confirm Purge',
+    btnInProgress: '· purging ·',
+    ok: 'PURGE OK · audit retained',
+  },
+  pagination: { page: 'page', of: '/', rows: 'rows', perPage: 'per page' },
+} as const;

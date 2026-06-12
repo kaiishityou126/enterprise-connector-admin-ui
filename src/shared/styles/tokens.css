@@ -1,0 +1,141 @@
+/* =========================================================================
+   EC Admin · Design Tokens (方案 B 已应用)
+   --------------------------------------------------------------------------
+   方案 B 相对原型的差异:
+   1. fg-primary  从 #E6E4DF (15.2:1 过强) → #D4D0C7 (11.5:1, 不刺眼)
+   2. fg-secondary 从 #9CA3AF → #8E94A0
+   3. bg-base     从 #0B0D10 → #0E1115 (带一丝暖)
+   4. 正文字号 13px → 14px, 行高 1.5 → 1.55, 字距 +0.005em
+   5. body 不再铺蓝图栅格, 栅格仅保留在卡片内 (.card--blueprint)
+   ========================================================================= */
+
+:root[data-theme="dark"] {
+  /* 背景 */
+  --bg-base:    #0E1115;
+  --bg-elev-1:  #161A20;
+  --bg-elev-2:  #1D222A;
+  --bg-overlay: rgba(14, 17, 21, 0.92);
+
+  /* 文字 */
+  --fg-primary:   #D4D0C7;
+  --fg-secondary: #8E94A0;
+  --fg-muted:     #5C6470;
+  --fg-disabled:  #3A3F47;
+
+  /* 线 */
+  --line-strong: #2A2F38;
+  --line-soft:   rgba(255, 255, 255, 0.045);
+  --line-grid:   rgba(255, 255, 255, 0.025);
+
+  /* 主操作 */
+  --accent:       #C8421A;
+  --accent-hover: #E04E22;
+  --accent-soft:  rgba(200, 66, 26, 0.14);
+
+  /* 辅助 */
+  --teal:        #3A6E68;
+  --teal-soft:   rgba(58, 110, 104, 0.14);
+
+  /* 状态灯 */
+  --status-up:       #4ADE80;
+  --status-degraded: #F5B342;
+  --status-down:     #E5484D;
+  --status-disabled: #6B6B6B;
+  --status-purge:    #FF3B30;
+
+  --status-up-soft:       rgba(74, 222, 128, 0.10);
+  --status-degraded-soft: rgba(245, 179, 66, 0.10);
+  --status-down-soft:     rgba(229, 72, 77, 0.10);
+
+  /* 方言色 */
+  --dialect-pg:      #4ADE80;
+  --dialect-mysql:   #F5B342;
+  --dialect-oracle:  #C8421A;
+  --dialect-sqlsrv:  #6FA8F5;
+  --dialect-api:     #B888F5;
+}
+
+:root[data-theme="light"] {
+  --bg-base:    #F5F2EC;
+  --bg-elev-1:  #FBF9F4;
+  --bg-elev-2:  #ECE7DD;
+  --bg-overlay: rgba(245, 242, 236, 0.92);
+
+  --fg-primary:   #1A1D22;
+  --fg-secondary: #4F5560;
+  --fg-muted:     #8A8F99;
+  --fg-disabled:  #C5C0B6;
+
+  --line-strong: #D9D3C5;
+  --line-soft:   rgba(0, 0, 0, 0.05);
+  --line-grid:   rgba(0, 0, 0, 0.035);
+
+  --accent:       #B33815;
+  --accent-hover: #C8421A;
+  --accent-soft:  rgba(179, 56, 21, 0.10);
+}
+
+:root {
+  /* 字体 */
+  --font-display: 'Fraunces', 'Noto Serif SC', 'Noto Serif JP', 'Songti SC', 'YuMincho', serif;
+  --font-body:    'IBM Plex Sans', 'Noto Sans SC', 'Noto Sans JP', 'PingFang SC', 'Hiragino Sans', 'Microsoft YaHei', sans-serif;
+  --font-mono:    'JetBrains Mono', 'Sarasa Mono SC', 'Consolas', monospace;
+
+  /* 间距 (8px 基线) */
+  --s-1: 4px;  --s-2: 8px;  --s-3: 12px; --s-4: 16px;
+  --s-5: 24px; --s-6: 32px; --s-7: 48px; --s-8: 64px;
+
+  /* 圆角 */
+  --r-sm: 2px; --r-md: 4px; --r-lg: 6px;
+
+  /* 密度 */
+  --row-h: 36px;
+  --top-h: 56px;
+  --side-w: 220px;
+
+  /* 字号 (方案 B: 正文 14px) */
+  --fs-body:    14px;
+  --fs-small:   12px;
+  --fs-xsmall:  11px;
+  --fs-tiny:    10px;
+  --fs-h1:      28px;
+  --fs-h2:      22px;
+  --fs-num-lg:  32px;
+  --line-body:  1.55;
+}
+
+:root[data-density="compact"]  { --row-h: 30px; }
+:root[data-density="comfort"]  { --row-h: 44px; }
+
+/* =========================================================================
+   Reset & base
+   ========================================================================= */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; height: 100%; }
+
+body {
+  background: var(--bg-base);
+  color: var(--fg-primary);
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: var(--line-body);
+  letter-spacing: 0.005em;
+  font-feature-settings: 'ss01', 'cv01';
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  /* 方案 B: 移除 body 全局蓝图栅格 */
+}
+
+/* 仅卡片内保留蓝图栅格作为局部装饰 */
+.card--blueprint {
+  background-image:
+    linear-gradient(var(--line-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line-grid) 1px, transparent 1px);
+  background-size: 32px 32px;
+  background-position: -1px -1px;
+}
+
+ul, ol, dl, dd { margin: 0; padding: 0; list-style: none; }
+h1, h2, h3 { margin: 0; font-family: var(--font-display); font-weight: 500; letter-spacing: -0.01em; }
+
+.mono { font-family: var(--font-mono); font-feature-settings: 'tnum', 'zero'; }

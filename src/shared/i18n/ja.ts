@@ -1,0 +1,48 @@
+/** 日本語 (ja-JP) 共通辞書 */
+export default {
+  common: {
+    confirm: '確認', cancel: 'キャンセル', save: '保存', revert: '取消', edit: '編集', delete: '削除',
+    enable: '有効化', disable: '無効化', refresh: '更新', search: '検索', add: '追加',
+    yes: 'はい', no: 'いいえ', loading: '読み込み中...', empty: 'データなし', copy: 'コピー', copied: 'コピー済',
+  },
+  status: { up: '正常', degraded: '低下', down: '異常', disabled: '無効', deleted: 'ソフト削除済' },
+  nav: {
+    overview: '概要', tenants: 'テナント', datasources: 'データソース', templates: 'テンプレート',
+    actionConfigs: 'アクション権限', dict: '辞書', tasks: 'タスク', danger: '危険区域',
+  },
+  topbar: {
+    theme: 'テーマ切替', density: '密度切替', lang: '言語切替',
+    trace: 'クリックして traceId をコピー', connected: '接続中',
+  },
+  errors: {
+    network: 'ネットワークエラー',
+    unauthorized: '未認証 (401), X-API-Key を確認してください',
+    forbidden: 'アクセス禁止 (403)',
+    notFound: 'リソース未存在 (404)',
+    conflict: '競合 (409)',
+    rateLimited: 'リクエスト過多 (429)',
+    serverError: 'サーバーエラー (500)',
+    timeout: 'タイムアウト',
+    purgeKeyMissing: '物理削除には X-Purge-Api-Key が必要',
+    inconsistentTemplate: 'テンプレートファミリーの一貫性チェック失敗',
+    customSqlUnknownParam: 'custom_sql がテンプレートに宣言されていないプレースホルダを参照',
+    actionNotAuthorized: 'テナントに当該 action 権限なし',
+    tenantNotFound: 'テナントが存在しません',
+    datasourceNotFound: 'データソースが存在しません',
+  },
+  purge: {
+    warn: '! ! !   取消不可   ! ! !',
+    cascade: 'カスケード削除',
+    typeIdLabel: '完全な ID を入力して確認:',
+    expected: '期待値:',
+    mismatch: '不一致 · {n} 文字目から相違',
+    match: '✓ 一致',
+    keyLabel: 'X-Purge-Api-Key',
+    keyHint: '(セッションと独立)',
+    btnCountdown: '削除を確認 ·',
+    btnConfirm: '削除を確認',
+    btnInProgress: '· 削除中 ·',
+    ok: '物理削除完了 · 監査ログ保持',
+  },
+  pagination: { page: 'ページ', of: '/', rows: '行', perPage: 'ページあたり' },
+} as const;
